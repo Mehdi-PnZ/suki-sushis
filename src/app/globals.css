@@ -1,26 +1,86 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-primary: #A6192E; /* Deep Red from logo */
+  --color-primary-hover: #8B1526;
+  --color-background: #F5F2EB; /* Warm Beige */
+  --color-text: #2C2C2C;
+  --color-text-light: #5A5A5A;
+  --color-white: #FFFFFF;
+  --color-border: #E8E3D8;
+  
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 4rem;
+  
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-inter), sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  
+  /* Subtle Seigaiha/Japanese Wave Pattern */
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e2dac6' fill-opacity='0.4'%3E%3Cpath d='M30 60C13.431 60 0 46.569 0 30S13.431 0 30 0s30 13.431 30 30-13.431 30-30 30zm0-2C45.464 58 58 45.464 58 30S45.464 2 30 2 2 14.536 2 30s12.536 28 28 28zm0-4C16.745 54 6 43.255 6 30S16.745 6 30 6s24 10.745 24 24-10.745 24-24 24zm0-2c12.15 0 22-9.85 22-22S42.15 8 30 8 8 17.85 8 30s9.85 22 22 22zm0-4C19.507 48 11 39.493 11 30S19.507 12 30 12s19 8.507 19 18-8.507 18-19 18zm0-2c9.389 0 17-7.611 17-17S39.389 15 30 15 13 22.611 13 30s7.611 17 17 17zm0-4C22.268 42 16 35.732 16 30S22.268 18 30 18s14 6.268 14 12-6.268 12-14 12zm0-2c6.627 0 12-5.373 12-12S36.627 20 30 20s-12 5.373-12 12 5.373 12 12 12zm0-4C25.029 36 21 31.971 21 30S25.029 24 30 24s9 4.029 9 6-4.029 6-9 6zm0-2c3.866 0 7-3.134 7-7S33.866 23 30 23s-7 3.134-7 7 3.134 7 7 7zm0-4C27.791 30 26 28.209 26 26S27.791 22 30 22s4 1.791 4 4-1.791 4-4 4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), serif;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
 }

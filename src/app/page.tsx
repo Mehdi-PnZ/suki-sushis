@@ -1,65 +1,100 @@
-import Image from "next/image";
+import React from 'react';
+import './page.css'; // We'll create specific styles for the page here
 
 export default function Home() {
+  const menuItems = [
+    {
+      id: 1,
+      name: "Philadelphie",
+      description: "Saumon, Avocat, Fromage, Masago",
+      price: "12€",
+    },
+    {
+      id: 2,
+      name: "Veggie Suki",
+      description: "Concombre, Avocat, Graines de sésames",
+      price: "10€",
+    },
+    {
+      id: 3,
+      name: "Shrimp Suki",
+      description: "Crevette, cream cheese, avocat, concombre",
+      price: "12€",
+    },
+    {
+      id: 4,
+      name: "Suki Crousti",
+      description: "Saumon, Avocat, Oignon frit",
+      price: "12€",
+    },
+    {
+      id: 5,
+      name: "Suki Tuna",
+      description: "Thon, Avocat, concombre, Mayonnaise",
+      price: "12€",
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="app-container">
+      {/* HEADER */}
+      <header className="header animate-fade-in-up">
+        <div className="container header-content">
+          <div className="logo">Suki Sushi</div>
+          <nav>
+            <a href="#menu" className="nav-link">La Carte</a>
+          </nav>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      {/* HERO SECTION */}
+      <section className="hero container animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+        <div className="hero-text">
+          <h1>Redécouvrez le Sushi</h1>
+          <p>Le format cylindrique parfait, pratique et délicieux.</p>
+          <a href="#menu" className="cta-button">Commander</a>
         </div>
-      </main>
+        <div className="hero-image-container">
+          <img src="/images/hero_sushi_packaging.png" alt="Suki Sushi Packaging" className="hero-image" />
+        </div>
+      </section>
+
+      {/* MENU SECTION */}
+      <section id="menu" className="menu-section container animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+        <h2 className="section-title">Les recettes que l'on propose</h2>
+        <div className="separator"></div>
+
+        <div className="menu-grid">
+          {menuItems.map((item) => (
+            <div key={item.id} className="menu-card">
+              <div className="menu-card-image-container">
+                <img src="/images/sushi_slice.png" alt={item.name} className="menu-card-image" />
+              </div>
+              <div className="menu-card-content">
+                <div className="menu-card-header">
+                  <h3>{item.name}</h3>
+                  <span className="price">{item.price}</span>
+                </div>
+                <p className="description">{item.description}</p>
+                <div className="add-button-container">
+                  <button className="add-button">+</button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="footer-note">
+          <p>Les prix incluent une canette au choix ainsi qu'une sauce soja sucrée ou salée.</p>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="footer">
+        <div className="container">
+          <p>&copy; {new Date().getFullYear()} Suki Sushi. Tous droits réservés.</p>
+        </div>
+      </footer>
     </div>
   );
 }
