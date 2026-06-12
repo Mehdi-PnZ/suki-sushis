@@ -6,41 +6,6 @@
   flex-direction: column;
 }
 
-/* Header */
-.header {
-  padding: var(--spacing-md) 0;
-  backdrop-filter: blur(10px);
-  background: rgba(245, 242, 235, 0.8);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.header-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-family: var(--font-playfair), serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  letter-spacing: 1px;
-}
-
-.nav-link {
-  font-weight: 600;
-  color: var(--color-text);
-  transition: color 0.3s ease;
-}
-
-.nav-link:hover {
-  color: var(--color-primary);
-}
-
 /* Hero Section */
 .hero {
   display: flex;

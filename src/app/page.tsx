@@ -37,56 +37,26 @@ export default function Home() {
 
   return (
     <div className="app-container">
-      {/* HEADER */}
-      <header className="header animate-fade-in-up">
-        <div className="container header-content">
-          <div className="logo">Suki Sushi</div>
-          <nav>
-            <a href="#menu" className="nav-link">La Carte</a>
-          </nav>
-        </div>
-      </header>
-
       {/* HERO SECTION */}
       <section className="hero container animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
         <div className="hero-text">
           <h1>Redécouvrez le Sushi</h1>
           <p>Le format cylindrique parfait, pratique et délicieux.</p>
-          <a href="#menu" className="cta-button">Commander</a>
+          <a href="/menu" className="cta-button">Découvrir le Menu</a>
         </div>
         <div className="hero-image-container">
           <img src="/images/hero_sushi_packaging.png" alt="Suki Sushi Packaging" className="hero-image" />
         </div>
       </section>
 
-      {/* MENU SECTION */}
-      <section id="menu" className="menu-section container animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-        <h2 className="section-title">Les recettes que l'on propose</h2>
+      {/* MENU SECTION TEASER */}
+      <section className="menu-section container animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+        <h2 className="section-title">Une expérience unique</h2>
         <div className="separator"></div>
-
-        <div className="menu-grid">
-          {menuItems.map((item) => (
-            <div key={item.id} className="menu-card">
-              <div className="menu-card-image-container">
-                <img src="/images/sushi_slice.png" alt={item.name} className="menu-card-image" />
-              </div>
-              <div className="menu-card-content">
-                <div className="menu-card-header">
-                  <h3>{item.name}</h3>
-                  <span className="price">{item.price}</span>
-                </div>
-                <p className="description">{item.description}</p>
-                <div className="add-button-container">
-                  <button className="add-button">+</button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="footer-note">
-          <p>Les prix incluent une canette au choix ainsi qu'une sauce soja sucrée ou salée.</p>
-        </div>
+        <p style={{ fontSize: '1.2rem', color: 'var(--color-text-light)', marginBottom: '2rem' }}>
+          Plongez dans notre univers visuel et découvrez nos rouleaux exclusifs de façon inédite.
+        </p>
+        <a href="/menu" className="cta-button" style={{ fontSize: '1.1rem', padding: '1rem 3rem' }}>Voir la carte immersive</a>
       </section>
 
       {/* FOOTER */}

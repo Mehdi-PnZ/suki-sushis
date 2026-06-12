@@ -1,0 +1,489 @@
+/* src/app/menu/menu.css */
+
+.menu-page-container {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  /* The Japanese wave pattern is inherited from globals.css body, but we can enhance it here if needed */
+  position: relative;
+  overflow-x: hidden;
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Top Pill Header */
+.top-pill-container {
+  width: 90%;
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+  position: relative;
+  z-index: 10;
+}
+
+.top-pill-layer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.top-layer {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 0.8rem 2rem;
+  font-size: 0.8rem;
+  border-radius: 30px 30px 0 0;
+  text-transform: uppercase;
+}
+
+.bottom-layer {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  padding: 1rem 2rem;
+  border-radius: 0 0 30px 30px;
+  gap: 2rem;
+  font-size: 1rem;
+}
+
+.pill-link {
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.pill-link:hover {
+  color: var(--color-primary);
+}
+
+.pill-divider-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+}
+
+/* Main Layout */
+.menu-poster-layout {
+  display: flex;
+  flex-direction: column;
+  /* Stack vertically for the rolls */
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  max-width: 1400px;
+  width: 100%;
+  padding: 0 2rem;
+  box-sizing: border-box;
+  margin: 0 auto;
+  /* Center the container on the screen */
+}
+
+/* Center Column: Rolls */
+.rolls-left-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Center the rolls horizontally */
+  gap: 2rem;
+}
+
+.horizontal-roll-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+  opacity: 0;
+  animation: slideInRight 0.6s ease-out forwards;
+  height: 120px;
+}
+
+.roll-tube {
+  width: 300px;
+  height: 100px;
+  background-color: var(--color-primary);
+  /* Use CSS gradient to simulate the 3D tube with the scale pattern */
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238B1526' fill-opacity='0.4'%3E%3Cpath d='M30 60C13.431 60 0 46.569 0 30S13.431 0 30 0s30 13.431 30 30-13.431 30-30 30zm0-2C45.464 58 58 45.464 58 30S45.464 2 30 2 2 14.536 2 30s12.536 28 28 28zm0-4C16.745 54 6 43.255 6 30S16.745 6 30 6s24 10.745 24 24-10.745 24-24 24zm0-2c12.15 0 22-9.85 22-22S42.15 8 30 8 8 17.85 8 30s9.85 22 22 22zm0-4C19.507 48 11 39.493 11 30S19.507 12 30 12s19 8.507 19 18-8.507 18-19 18zm0-2c9.389 0 17-7.611 17-17S39.389 15 30 15 13 22.611 13 30s7.611 17 17 17zm0-4C22.268 42 16 35.732 16 30S22.268 18 30 18s14 6.268 14 12-6.268 12-14 12zm0-2c6.627 0 12-5.373 12-12S36.627 20 30 20s-12 5.373-12 12 5.373 12 12 12zm0-4C25.029 36 21 31.971 21 30S25.029 24 30 24s9 4.029 9 6-4.029 6-9 6zm0-2c3.866 0 7-3.134 7-7S33.866 23 30 23s-7 3.134-7 7 3.134 7 7 7zm0-4C27.791 30 26 28.209 26 26S27.791 22 30 22s4 1.791 4 4-1.791 4-4 4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 40px 40px;
+  border-radius: 5px 0 0 5px;
+  /* Flat right edge */
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 20px;
+  box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.2);
+  transform-style: preserve-3d;
+  /* Dark inner shadow wrapper for 3d effect */
+  border-right: 8px solid #333;
+  /* Simulate seaweed end */
+  z-index: 2;
+}
+
+.roll-branding {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transform: translateX(-40px);
+  /* Adjust position along tube */
+}
+
+.roll-logo-text {
+  font-family: var(--font-playfair), serif;
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 0.8;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-weight: 900;
+}
+
+.arrows svg {
+  opacity: 0.8;
+}
+
+.roll-slice-container {
+  width: 90px;
+  height: 90px;
+  position: absolute;
+  left: 260px;
+  /* Overlaps with the tube end */
+  z-index: 1;
+  border-radius: 50%;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+  background: white;
+  /* Behind transparent img */
+}
+
+.horizontal-roll-wrapper:hover .roll-slice-container {
+  transform: translateX(30px) scale(1.05) rotate(5deg);
+}
+
+.roll-slice-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.roll-info {
+  margin-left: 90px;
+  /* Space for the pushed out roll */
+  opacity: 0.8;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.horizontal-roll-wrapper:hover .roll-info {
+  opacity: 1;
+  transform: translateX(10px);
+}
+
+.roll-info h3 {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  margin: 0 0 5px 0;
+  text-transform: uppercase;
+}
+
+.roll-subname {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 1px;
+}
+
+.small-add-btn {
+  margin-top: 5px;
+  background: var(--color-primary);
+  color: white;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* Right Column: Hero Element */
+.hero-right-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  position: relative;
+  min-width: 0;
+}
+
+.hero-typography {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1400px;
+  /* Match the grid container */
+  margin: 4rem auto 2rem auto;
+  /* Center it and add space top and below */
+  padding: 0 2rem;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+.hero-typography-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  /* Center them vertically against each other */
+  gap: 2rem;
+  width: 100%;
+}
+
+.manifesto-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  /* Center the text inside the group */
+  text-align: center;
+  justify-self: center;
+  /* Allow it to mathematically center in the grid */
+}
+
+.vertical-tube-container {
+  height: 500px;
+  animation: float 6s ease-in-out infinite;
+  flex-shrink: 0;
+  z-index: 0;
+  justify-self: start;
+}
+
+.vertical-tube-img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.manifesto-title {
+  color: var(--color-primary);
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(2rem, 3.5vw, 3.8rem);
+  /* Slightly tighter clamp to preserve layout at ~1500px */
+  /* Responsive font size to prevent overflow */
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin: 0;
+  text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
+  word-wrap: break-word;
+  /* Ensure long words break if needed */
+  max-width: 100%;
+}
+
+.asterisk {
+  font-size: 2rem;
+  vertical-align: super;
+}
+
+.limited-edition-badge {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 1rem 2rem;
+  display: inline-block;
+  align-self: flex-start;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+  justify-self: end;
+}
+
+.limited-edition-badge h2 {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 1.8rem;
+  margin: 0;
+  color: white;
+  /* Override globals.css h2 color */
+  line-height: 1;
+}
+
+.limited-edition-badge p {
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.asterisk-note {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .menu-poster-layout {
+    flex-direction: column-reverse;
+    gap: 5rem;
+  }
+
+  .hero-right-column {
+    align-items: center;
+  }
+
+  .hero-typography {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-typography-top {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3rem;
+  }
+
+  .manifesto-group {
+    order: -1;
+    /* Keep the text block at the very top for mobile hierarchy? Or let it be Tube first. The user wants Tube left, Text Center. Let's stack Text -> Tube -> Badge naturally */
+  }
+
+  .vertical-tube-container {
+    height: 400px;
+    margin: 0 auto;
+    /* Center the tube */
+  }
+
+  .limited-edition-badge {
+    align-self: center;
+  }
+
+  .rolls-left-column {
+    align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-pill-container {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .top-pill-layer {
+    padding: 1rem 0.5rem;
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+
+  .bottom-layer {
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.8rem 0.5rem;
+  }
+
+  .roll-tube {
+    width: 180px;
+    height: 80px;
+  }
+
+  .roll-branding {
+    transform: translateX(-20px);
+  }
+
+  .roll-logo-text {
+    font-size: 1.5rem;
+  }
+
+  .horizontal-roll-wrapper {
+    height: 90px;
+  }
+
+  .roll-slice-container {
+    left: 140px;
+    width: 70px;
+    height: 70px;
+  }
+
+  .horizontal-roll-wrapper:hover .roll-slice-container {
+    transform: translateX(15px) scale(1.05) rotate(5deg);
+  }
+
+  .roll-info {
+    margin-left: 50px;
+  }
+
+  .roll-info h3 {
+    font-size: 1rem;
+    margin-bottom: 2px;
+  }
+
+  .roll-subname {
+    font-size: 0.75rem;
+  }
+
+  .small-add-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 0.9rem;
+  }
+
+  .manifesto-title {
+    font-size: 2.2rem;
+  }
+
+  .vertical-tube-container {
+    height: 250px;
+    margin-bottom: 2rem;
+  }
+
+  .limited-edition-badge {
+    margin-top: 1rem;
+  }
+}
